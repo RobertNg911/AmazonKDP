@@ -48,10 +48,10 @@ Plans:
   2. Each niche includes BSR data, search volume estimates, competition density metrics, and royalty estimate
   3. Niche Hunter writes structured niche data to ProductContext for downstream agents to consume
   4. User can see a composite opportunity score (0-100) for each niche and filter/sort by score
-**Plans**: TBD
+**Plans**: 1 plan
 
 Plans:
-- [ ] 02-01: TBD during planning
+- [x] 02-01-PLAN.md — Niche Hunter core services with TDD approach (BSR analyzer, keyword research, opportunity scorer, royalty estimator)
 
 ### Phase 3: Manuscript Generator
 **Goal**: Generate KDP-compliant book interior PDFs (journals, activity books) with ≥30% unique content per book
@@ -93,10 +93,11 @@ Plans:
   3. User can generate a complete listing package: natural-language title, subtitle, 5 bullet points, product description, and 7 backend keyword fields
   4. Listing passes AI disclosure compliance (Amazon 2025+ policy) and backend keyword byte limits (≤249 bytes total)
   5. Cover and listing are semantically consistent — same keywords, brand voice, and target audience
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 05-01: TBD during planning
+- [x] 05-01: Cover Designer — Stability AI integration, KDP dimensions, thumbnail validation, spine calculation
+- [x] 05-02: Listing Copywriter — Title, bullets, backend keywords, AI disclosure, categories, cover-listing consistency
 
 ### Phase 6: KDP Connector + Ads Manager
 **Goal**: Publish complete books to Amazon KDP via browser automation and launch Amazon Sponsored Products campaigns
@@ -122,10 +123,12 @@ Plans:
   2. System correlates performance data across niches, cover styles, listing approaches, and ad strategies
   3. User receives AI-generated optimization plan with specific actionable recommendations (e.g., "increase bid for keyword X on book Y", "pause book Z, ACoS > 100%")
   4. Recommendations identify which niches to expand, which books to promote, and which underperformers to retire
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 07-01: TBD during planning
+- [ ] 07-performance-analyst-01-PLAN.md — Data Collection: KDP scraper + Ads API (TDD)
+- [ ] 07-performance-analyst-02-PLAN.md — Analysis & Output: Correlation, Dashboard, AI Optimizer (TDD)
+- [ ] 07-performance-analyst-03-PLAN.md — Agent Integration: Wire all modules into BaseAgent
 
 ### Phase 8: Master Orchestrator
 **Goal**: End-to-end automated pipeline orchestrating all 7 agents — from niche selection to published book on Amazon
@@ -137,10 +140,11 @@ Plans:
   3. If any agent fails, pipeline retries with health monitoring and produces clear error output identifying the failure point
   4. Pipeline can resume from the last successful step after interruption (state persistence to disk)
   5. Batch pipeline can process multiple niches concurrently with isolated ProductContext instances per book
-**Plans**: TBD
+  **Plans**: 2 plans
 
 Plans:
-- [ ] 08-01: TBD during planning
+- [ ] 08-01-PLAN.md — CLI + BullMQ infrastructure: types, queues, health monitor, workers, CLI commands
+- [ ] 08-02-PLAN.md — MasterOrchestrator + CheckpointManager + full pipeline orchestration
 
 ## Progress
 
@@ -150,10 +154,10 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 0/0 | Not started | - |
-| 2. Niche Hunter | 0/0 | Not started | - |
+| 2. Niche Hunter | 1/1 | Planned | - |
 | 3. Manuscript Generator | 0/0 | Not started | - |
 | 4. Quality Reviewer | 0/0 | Not started | - |
-| 5. Cover Designer + Listing Copywriter | 0/0 | Not started | - |
+| 5. Cover Designer + Listing Copywriter | 2/2 | Complete | 05-cover-listing-PLAN.md |
 | 6. KDP Connector + Ads Manager | 0/0 | Not started | - |
 | 7. Performance Analyst | 0/0 | Not started | - |
-| 8. Master Orchestrator | 0/0 | Not started | - |
+| 8. Master Orchestrator | 1/2 | In progress | - |
