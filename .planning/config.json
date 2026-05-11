@@ -1,0 +1,18 @@
+{
+  "mode": "yolo",
+  "granularity": "standard",
+  "parallelization": true,
+  "commit_docs": true,
+  "model_profile": "smart",
+  "models": {
+    "reasoning": "llama-3.3-70b-versatile",
+    "fast": "llama-3.1-8b-instant"
+  },
+  "workflow": {
+    "research": true,
+    "plan_check": true,
+    "verifier": true,
+    "nyquist_validation": true,
+    "auto_advance": true
+  }
+}
