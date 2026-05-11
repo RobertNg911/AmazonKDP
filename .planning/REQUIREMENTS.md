@@ -98,7 +98,7 @@
 | KDP-01..05 | 6 | KDP Connector + Publishing |
 | ADS-01..04 | 6 | Ads Manager |
 | PRF-01..04 | 7 | Performance Analyst |
-| ORD-01..04 | 8 | Master Orchestrator |
+| ORD-01..05 | 8 | Master Orchestrator |
 
 ---
 *Last updated: 2026-05-11 after research synthesis*
