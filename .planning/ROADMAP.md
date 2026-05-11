@@ -66,7 +66,7 @@ Plans:
 **Plans**: TBD
 
 Plans:
-- [ ] 03-01: TBD during planning
+- [ ] 03-01-PLAN.md — TDD journal + activity generators (MGN-01, MGN-02)
 
 ### Phase 4: Quality Reviewer
 **Goal**: Automated quality gate that validates all book assets (PDF, cover, listing, metadata) and produces GO/NO-GO decisions with detailed reports
@@ -78,10 +78,10 @@ Plans:
   3. NO-GO decision includes specific failing items with actionable fix recommendations
   4. Review results are persistently logged for audit trail and cross-book duplicate detection
   5. Reviewer can validate incrementally — manuscript-only checks in Phase 4, full package checks when cover + listing are available
-**Plans**: TBD
+**Plans**: 1 plan
 
 Plans:
-- [ ] 04-01: TBD during planning
+- [x] 04-quality-reviewer-01-PLAN.md — TDD quality validators for PDF, uniqueness, AI disclosure, thumbnail, metadata, decision engine (QRV-01 to QRV-06)
 
 ### Phase 5: Cover Designer + Listing Copywriter
 **Goal**: Create market-ready KDP covers and A10/Rufus-optimized listings in parallel
@@ -109,10 +109,11 @@ Plans:
   3. Upload rhythm respects 3 books/day cap with randomized timing between uploads (doesn't trigger KDP throttling)
   4. User can create Amazon Sponsored Products campaigns from book keywords with auto and manual targeting options, including bid suggestions
   5. Failed uploads retry automatically with exponential backoff and produce error diagnostics for debugging
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 06-01: TBD during planning
+- [ ] 06-publishing-ads-01-PLAN.md — KDP Connector: Playwright + CDP form-fill, file upload, rhythm scheduler, retry logic
+- [ ] 06-publishing-ads-02-PLAN.md — Ads Manager: SP-API client, campaign CRUD, keyword research, bid suggestions
 
 ### Phase 7: Performance Analyst
 **Goal**: Analyze sales, BSR, and ad data to generate actionable weekly optimization plans
@@ -143,8 +144,8 @@ Plans:
   **Plans**: 2 plans
 
 Plans:
-- [ ] 08-01-PLAN.md — CLI + BullMQ infrastructure: types, queues, health monitor, workers, CLI commands
-- [ ] 08-02-PLAN.md — MasterOrchestrator + CheckpointManager + full pipeline orchestration
+- [x] 08-01-PLAN.md — CLI + BullMQ infrastructure: types, queues, health monitor, workers, CLI commands
+- [x] 08-02-PLAN.md — CheckpointManager + MasterOrchestrator + pipeline orchestration (ORD-04)
 
 ## Progress
 
@@ -158,6 +159,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8
 | 3. Manuscript Generator | 0/0 | Not started | - |
 | 4. Quality Reviewer | 0/0 | Not started | - |
 | 5. Cover Designer + Listing Copywriter | 2/2 | Complete | 05-cover-listing-PLAN.md |
-| 6. KDP Connector + Ads Manager | 0/0 | Not started | - |
+| 6. KDP Connector + Ads Manager | 0/2 | Not started | - |
 | 7. Performance Analyst | 0/0 | Not started | - |
 | 8. Master Orchestrator | 1/2 | In progress | - |
