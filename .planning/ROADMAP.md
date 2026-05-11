@@ -33,10 +33,11 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Any agent can make Groq LLM calls through GroqClient with automatic rate-limit handling — no 429 crashes during normal operation
   4. User can execute a multi-step workflow via WorkflowEngine with correct state machine transitions and checkpoint/restore
   5. Multiple agents can share state through ProductContext (Blackboard pattern) with read/write isolation — agent A writes, agent B reads
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 01-01: TBD during planning
+- [ ] 01-foundation-01-PLAN.md — Core infrastructure: BaseAgent, GroqClient, ProductContext, logging
+- [ ] 01-foundation-02-PLAN.md — WorkflowEngine, CLI scaffolding, reference agent
 
 ### Phase 2: Niche Hunter
 **Goal**: Research and validate 20 profitable low-content book niches per run, scored by opportunity potential
