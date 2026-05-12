@@ -17,11 +17,11 @@
 - [x] **NCH-04**: Validate niche profitability (royalty estimation, competition density)
 
 ### Manuscript Generator (Agent 2)
-- [ ] **MGN-01**: Generate journal interiors (lined, dotted, blank, grid, planner pages)
-- [ ] **MGN-02**: Generate activity book pages (mazes, word search, sudoku, crosswords)
-- [ ] **MGN-03**: PDFKit output — KDP-compliant trim size, margins, bleed, DPI
-- [ ] **MGN-04**: Per-book uniqueness enforcement (≥30% unique interior content)
-- [ ] **MGN-05**: Font embedding (including non-Latin if targeting international)
+- [x] **MGN-01**: Generate journal interiors (lined, dotted, blank, grid, planner pages)
+- [x] **MGN-02**: Generate activity book pages (mazes, word search, sudoku, crosswords)
+- [x] **MGN-03**: PDFKit output — KDP-compliant trim size, margins, bleed, DPI
+- [x] **MGN-04**: Per-book uniqueness enforcement (≥30% unique interior content)
+- [x] **MGN-05**: Font embedding (including non-Latin if targeting international)
 
 ### Cover Designer (Agent 3)
 - [ ] **CVR-01**: Prompt generation → Stability AI API for cover images
