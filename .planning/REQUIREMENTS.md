@@ -37,12 +37,12 @@
 - [ ] **LST-05**: Category & browse node recommendations
 
 ### Quality Reviewer (Agent 5)
-- [ ] **QRV-01**: PDF spec validation (trim size, margins, bleed, DPI)
-- [ ] **QRV-02**: Content uniqueness check (≥30% threshold)
-- [ ] **QRV-03**: AI disclosure compliance verification
-- [ ] **QRV-04**: Cover thumbnail readability check
-- [ ] **QRV-05**: Metadata & listing compliance check
-- [ ] **QRV-06**: GO / NO GO decision with detailed report
+- [x] **QRV-01**: PDF spec validation (trim size, margins, bleed, DPI)
+- [x] **QRV-02**: Content uniqueness check (≥30% threshold)
+- [x] **QRV-03**: AI disclosure compliance verification
+- [x] **QRV-04**: Cover thumbnail readability check
+- [x] **QRV-05**: Metadata & listing compliance check
+- [x] **QRV-06**: GO / NO GO decision with detailed report
 
 ### KDP Connector (Publishing)
 - [ ] **KDP-01**: Playwright-based browser automation for book upload
