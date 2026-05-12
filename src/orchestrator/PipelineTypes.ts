@@ -182,6 +182,60 @@ export const PipelineStateSchema = z.object({
 });
 
 // ============================================================================
+// WorkflowEngine Types
+// ============================================================================
+
+/**
+ * WorkflowEngine-specific status (extends base PipelineStatus with PENDING)
+ */
+export type WorkflowStatus = 'PENDING' | 'RUNNING' | 'PAUSED' | 'FAILED' | 'COMPLETE';
+
+/**
+ * Error record for WorkflowEngine pipeline execution
+ */
+export interface WorkflowError {
+  phase: number;
+  agent?: string;
+  message: string;
+  timestamp: string;
+  recoverable: boolean;
+}
+
+/**
+ * Checkpoint info for listing saved checkpoint files
+ */
+export interface CheckpointInfo {
+  path: string;
+  timestamp: string;
+  phase: number;
+}
+
+/**
+ * WorkflowEngine pipeline state
+ */
+export interface WorkflowState {
+  id: string;
+  status: WorkflowStatus;
+  currentPhase: number;
+  errors: WorkflowError[];
+  startedAt: string;
+  completedAt?: string;
+  checkpointPath: string;
+  contextData?: Record<string, unknown>;
+}
+
+/**
+ * Phase execution callback hooks
+ */
+export interface PhaseCallbacks {
+  onPhaseStart?: (phase: number, name: string) => void;
+  onPhaseComplete?: (phase: number, name: string) => void;
+  onAgentStart?: (agent: string) => void;
+  onAgentComplete?: (agent: string, result: unknown) => void;
+  onStatusChange?: (status: WorkflowStatus) => void;
+}
+
+// ============================================================================
 // Type Exports
 // ============================================================================
 
