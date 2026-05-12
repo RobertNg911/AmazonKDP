@@ -3,18 +3,18 @@
 ## v1 Requirements
 
 ### Foundation
-- [ ] **FND-01**: BaseAgent abstract class với lifecycle hooks (init, run, cleanup)
-- [ ] **FND-02**: GroqClient wrapper với token-aware rate limiting (30 RPM / 6K TPM)
-- [ ] **FND-03**: WorkflowEngine — deterministic state machine cho agent pipeline
-- [ ] **FND-04**: CLI scaffolding — run single agent, run full pipeline
-- [ ] **FND-05**: Shared ProductContext (Blackboard pattern) — agents đọc/ghi central state
-- [ ] **FND-06**: Logging & error handling framework
+- [x] **FND-01**: BaseAgent abstract class với lifecycle hooks (init, run, cleanup)
+- [x] **FND-02**: GroqClient wrapper với token-aware rate limiting (30 RPM / 6K TPM)
+- [x] **FND-03**: WorkflowEngine — deterministic state machine cho agent pipeline
+- [x] **FND-04**: CLI scaffolding — run single agent, run full pipeline
+- [x] **FND-05**: Shared ProductContext (Blackboard pattern) — agents đọc/ghi central state
+- [x] **FND-06**: Logging & error handling framework
 
 ### Niche Hunter (Agent 1)
-- [ ] **NCH-01**: Research Amazon BSR (Best Sellers Rank) theo category
-- [ ] **NCH-02**: Analyze search volume & competition metrics
-- [ ] **NCH-03**: Output top 20 niches có tiềm năng với scoring
-- [ ] **NCH-04**: Validate niche profitability (royalty estimation, competition density)
+- [x] **NCH-01**: Research Amazon BSR (Best Sellers Rank) theo category
+- [x] **NCH-02**: Analyze search volume & competition metrics
+- [x] **NCH-03**: Output top 20 niches có tiềm năng với scoring
+- [x] **NCH-04**: Validate niche profitability (royalty estimation, competition density)
 
 ### Manuscript Generator (Agent 2)
 - [ ] **MGN-01**: Generate journal interiors (lined, dotted, blank, grid, planner pages)

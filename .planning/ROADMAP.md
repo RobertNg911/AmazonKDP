@@ -12,7 +12,7 @@ Build an 8-agent AI system that automates the entire KDP low-content book publis
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Foundation** — BaseAgent, GroqClient, WorkflowEngine, CLI, ProductContext, logging
+- [x] **Phase 1: Foundation** — BaseAgent, GroqClient, WorkflowEngine, CLI, ProductContext, logging
 - [ ] **Phase 2: Niche Hunter** — Research & validate 20 profitable niches per run
 - [ ] **Phase 3: Manuscript Generator** — KDP-compliant interior PDFs with unique content
 - [ ] **Phase 4: Quality Reviewer** — GO/NO-GO validation gate for all book assets
@@ -37,7 +37,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 Plans:
 - [x] 01-foundation-01-PLAN.md — Core infrastructure: BaseAgent, GroqClient, ProductContext, logging
-- [ ] 01-foundation-02-PLAN.md — WorkflowEngine, CLI scaffolding, reference agent
+- [x] 01-foundation-02-PLAN.md — WorkflowEngine, CLI scaffolding, reference agent
 
 ### Phase 2: Niche Hunter
 **Goal**: Research and validate 20 profitable low-content book niches per run, scored by opportunity potential
@@ -154,7 +154,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 1/2 | In progress | 01-foundation-01-SUMMARY.md |
+| 1. Foundation | 2/2 | Complete | 01-foundation-01-SUMMARY.md, 01-foundation-02-SUMMARY.md |
 | 2. Niche Hunter | 1/1 | Complete | 02-01-SUMMARY.md |
 | 3. Manuscript Generator | 0/0 | Not started | - |
 | 4. Quality Reviewer | 0/0 | Not started | - |
