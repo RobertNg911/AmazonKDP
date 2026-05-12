@@ -111,7 +111,7 @@ describe('PollinationsAIClient', () => {
       );
       expect(prompt).toContain('My Gratitude Journal');
       expect(prompt).toContain('gratitude');
-      expect(prompt).toContain('minimalist');
+      expect(prompt).toContain('minimal text');
     });
 
     it('handles different design styles per book type', () => {
