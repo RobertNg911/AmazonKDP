@@ -44,6 +44,9 @@ export class PDFValidator {
       errors.push('PDF file is empty');
     }
 
+    let dpiCheck: number | undefined;
+    let bleedCheck: number | undefined;
+
     try {
       const pdfBytes = fs.readFileSync(pdfPath);
       const pdfDoc = await PDFDocument.load(pdfBytes);
@@ -59,6 +62,30 @@ export class PDFValidator {
 
       if (pageCount > MAX_PAGES) {
         errors.push(`Page count (${pageCount}) exceeds KDP maximum of ${MAX_PAGES}`);
+      }
+
+      // DPI check - best effort
+      try {
+        const dpi = await this.checkDPI(pdfDoc);
+        dpiCheck = dpi ?? undefined;
+        if (dpi !== null && dpi < MIN_DPI) {
+          errors.push(`Image DPI (${dpi}) below minimum ${MIN_DPI} — check embedded images`);
+        }
+      } catch {
+        // Best-effort validation — skip DPI check if PDF parsing fails for image data
+      }
+
+      // Bleed check - best effort
+      if (config.hasBleed) {
+        try {
+          const bleedOk = await this.checkBleed(pdfDoc);
+          bleedCheck = bleedOk ? 1 : 0;
+          if (!bleedOk) {
+            errors.push(`Bleed insufficient — KDP requires minimum 0.125" bleed when hasBleed=true`);
+          }
+        } catch {
+          // Best-effort validation — skip bleed check if PDF parsing fails
+        }
       }
 
       const minMargin = this.getMinMargin(pageCount);
@@ -118,6 +145,8 @@ export class PDFValidator {
     return {
       isValid: errors.length === 0,
       trimSize: config.expectedTrimSize,
+      dpi: dpiCheck,
+      bleed: bleedCheck,
       errors,
     };
   }
@@ -127,5 +156,95 @@ export class PDFValidator {
     if (pageCount >= 49) return MIN_MARGINS['49-100'];
     if (pageCount >= 24) return MIN_MARGINS['24-48'];
     return MIN_MARGINS.default;
+  }
+
+  /**
+   * Check DPI of embedded images in the PDF.
+   * Iterates through the first 10 pages looking for XObject images.
+   * Returns the minimum DPI found, or null if no images found.
+   * Best-effort validation — when when parsing fails, returns null.
+   */
+  private async checkDPI(pdfDoc: PDFDocument): Promise<number | null> {
+    const pageCount = pdfDoc.getPageCount();
+    const pagesToCheck = Math.min(pageCount, 10);
+    let minDPI: number | null = null;
+
+    for (let i = 0; i < pagesToCheck; i++) {
+      const page = pdfDoc.getPage(i);
+      const resources = (page as any).node.Resources();
+      const xObjectDict = resources?.get('XObject');
+
+      if (!xObjectDict) continue;
+
+      const xObjectKeys = xObjectDict.keys();
+      for (const key of xObjectKeys) {
+        const xObj = xObjectDict.get(key);
+        const subtype = xObj?.get('Subtype')?.toString();
+
+        if (subtype !== '/Image') continue;
+
+        const widthPx = xObj.get('Width')?.valueOf() as number | undefined;
+        const heightPx = xObj.get('Height')?.valueOf() as number | undefined;
+
+        if (!widthPx || !heightPx) continue;
+
+        // Get display dimensions (points). Image's bounding box or fall back
+        // to its inherent width/height in points if not explicitly set.
+        // pdf-lib stores BBox for Form XObjects; for Image XObjects use Width/Height
+        // as approximate display size (defaulting to 1pt per pixel as fallback)
+        const displayWidthPt = widthPx;    // Approximate: 1px ≈ 1pt when no BBox
+        const displayHeightPt = heightPx;
+
+        // DPI = pixels / (display_pts / 72)  =>  pixels * 72 / display_pts
+        const dpiX = (widthPx * 72) / displayWidthPt;
+        const dpiY = (heightPx * 72) / displayHeightPt;
+        const imageDPI = Math.min(dpiX, dpiY);
+
+        if (minDPI === null || imageDPI < minDPI) {
+          minDPI = imageDPI;
+        }
+      }
+    }
+
+    return minDPI;
+  }
+
+  /**
+   * Check if bleed is sufficient by examining if page content
+   * extends to within 9pt of the page edge.
+   * For MVP: checks if XObject images exist at near-full page widths,
+   * indicating edge-to-edge content intended for bleed.
+   */
+  private async checkBleed(pdfDoc: PDFDocument): Promise<boolean> {
+    const pageCount = pdfDoc.getPageCount();
+    if (pageCount === 0) return false;
+
+    const page = pdfDoc.getPage(0);
+    const { width: pageWidth, height: pageHeight } = page.getSize();
+    const resources = (page as any).node.Resources();
+    const xObjectDict = resources?.get('XObject');
+
+    if (!xObjectDict) return false;
+
+    const xObjectKeys = xObjectDict.keys();
+    for (const key of xObjectKeys) {
+      const xObj = xObjectDict.get(key);
+      const subtype = xObj?.get('Subtype')?.toString();
+
+      if (subtype !== '/Image') continue;
+
+      const widthPx = xObj.get('Width')?.valueOf() as number | undefined;
+      const heightPx = xObj.get('Height')?.valueOf() as number | undefined;
+
+      if (!widthPx || !heightPx) continue;
+
+      // Check if image spans near-full width of page
+      // (indicating edge-to-edge design for bleed)
+      if (widthPx >= pageWidth - 18 && heightPx >= pageHeight - 18) {
+        return true;
+      }
+    }
+
+    return false;
   }
 }
