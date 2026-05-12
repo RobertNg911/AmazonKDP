@@ -51,7 +51,7 @@ describe('MetadataValidator', () => {
     expect(result.errors.some(e => e.includes('bytes'))).toBe(true);
   });
 
-  it('should pass with exactly 5 bullets', () => {
+    it('should pass with exactly 5 bullets', () => {
     const result = validator.validate({
       title: 'Test Book',
       bullet1: 'Learn cooking',
@@ -60,7 +60,7 @@ describe('MetadataValidator', () => {
       bullet4: 'Helpful tips',
       bullet5: 'Family meals',
       backendKeywords: ['cooking'],
-      categories: ['Cooking'],
+      categories: ['Cooking', 'Food & Drink'],
     });
     expect(result.isValid).toBe(true);
     expect(result.bulletCount).toBe(5);
@@ -101,7 +101,7 @@ describe('MetadataValidator', () => {
       bullet4: 'Point 4',
       bullet5: 'Point 5',
       backendKeywords: ['cooking'],
-      categories: ['Cooking'],
+      categories: ['Cooking', 'Food'],
     });
     expect(result.isValid).toBe(false);
     expect(result.errors.some(e => e.includes('Title'))).toBe(true);
