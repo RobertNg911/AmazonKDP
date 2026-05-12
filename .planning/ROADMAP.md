@@ -78,10 +78,14 @@ Plans:
   3. NO-GO decision includes specific failing items with actionable fix recommendations
   4. Review results are persistently logged for audit trail and cross-book duplicate detection
   5. Reviewer can validate incrementally — manuscript-only checks in Phase 4, full package checks when cover + listing are available
-**Plans**: 1 plan
+**Plans**: 1 plan (original) + 4 gap closure plans
 
 Plans:
 - [x] 04-quality-reviewer-01-PLAN.md — TDD quality validators for PDF, uniqueness, AI disclosure, thumbnail, metadata, decision engine (QRV-01 to QRV-06)
+- [ ] 04-quality-reviewer-GAP-01-PLAN.md — Install pdf-lib, implement DPI/bleed validation, fix uniqueness hash (QRV-01, QRV-02)
+- [ ] 04-quality-reviewer-GAP-02-PLAN.md — Fix metadata validator readability threshold and test data (QRV-05)
+- [ ] 04-quality-reviewer-GAP-03-PLAN.md — Re-export QualityReviewer from src/index.ts, update REQUIREMENTS.md (QRV-01..06)
+- [ ] 04-quality-reviewer-GAP-04-PLAN.md — Create test fixture files for PDF and image tests (QRV-01, QRV-02, QRV-04)
 
 ### Phase 5: Cover Designer + Listing Copywriter
 **Goal**: Create market-ready KDP covers and A10/Rufus-optimized listings in parallel
