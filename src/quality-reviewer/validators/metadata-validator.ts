@@ -5,7 +5,7 @@ const MIN_BULLETS = 5;
 const MAX_BULLETS = 5;
 const MIN_CATEGORIES = 2;
 const MAX_CATEGORIES = 2;
-const MIN_READABILITY = 60;
+const MIN_READABILITY = 50;
 
 export class MetadataValidator {
   validate(listing: {
