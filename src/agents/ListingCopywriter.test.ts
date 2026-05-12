@@ -3,29 +3,25 @@
  * Tests Groq-powered A10/Rufus-optimized listing generation
  */
 
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { ListingCopywriter } from './ListingCopywriter';
 import type { ListingInput } from '../types/listing-types';
 import type { ChatResponse, ChatMessage } from '../shared/llm/GroqClient';
 
-// Mock GroqClient
+// Set GROQ_API_KEY so the implementation uses the mock rather than throwing
+beforeEach(() => {
+  process.env.GROQ_API_KEY = 'test-mock-key';
+});
+
+afterEach(() => {
+  delete process.env.GROQ_API_KEY;
+});
+
+// Mock GroqClient with explicit factory
+const mockChat = vi.fn();
 vi.mock('../shared/llm/GroqClient', () => ({
   GroqClient: vi.fn().mockImplementation(() => ({
-    chat: vi.fn().mockImplementation(
-      (_messages: ChatMessage[]): Promise<ChatResponse> =>
-        Promise.resolve({
-          content: `**Title:** Gratitude Journal for Women with Daily Prompts
-**Subtitle:** A Beautiful Guided Journal for Self-Reflection and Mindfulness
-**Bullets:**
-1. Start each day with gratitude prompts that help you focus on the positive
-2. Premium quality paper that prevents ink bleed for smooth writing
-3. Compact size perfect for home, office, or travel use
-4. Beautiful matte cover with elegant floral design
-5. Makes a thoughtful gift for friends, family, or yourself
-**Description:** Discover the power of daily gratitude with this beautifully designed guided journal. Featuring 365 unique prompts, this journal helps you build a lasting habit of gratitude and mindfulness. Each page offers space for reflection, making it easy to capture what you're thankful for every single day. Whether you're new to journaling or a seasoned writer, this journal provides the perfect structure for your daily gratitude practice. The premium quality paper and elegant design make it a pleasure to write in every day. Start your journey to a more grateful, fulfilling life today.`,
-          model: 'llama-3.1-8b-instant',
-        })
-    ),
+    chat: mockChat,
   })),
   AuthenticationError: class extends Error {
     constructor(message: string = 'Invalid or missing Groq API key') {
@@ -70,11 +66,26 @@ const defaultInput: ListingInput = {
   pageCount: 120,
 };
 
+const mockGroqResponse: ChatResponse = {
+  content: `**Title:** Gratitude Journal for Women with Daily Prompts
+**Subtitle:** A Beautiful Guided Journal for Self-Reflection and Mindfulness
+**Bullets:**
+1. Start each day with gratitude prompts that help you focus on the positive
+2. Premium quality paper that prevents ink bleed for smooth writing
+3. Compact size perfect for home, office, or travel use
+4. Beautiful matte cover with elegant floral design
+5. Makes a thoughtful gift for friends, family, or yourself
+**Description:** Discover the power of daily gratitude with this beautifully designed guided journal. Featuring 365 unique prompts, this journal helps you build a lasting habit of gratitude and mindfulness. Each page offers space for reflection, making it easy to capture what you're thankful for every single day. Whether you're new to journaling or a seasoned writer, this journal provides the perfect structure for your daily gratitude practice. The premium quality paper and elegant design make it a pleasure to write in every day. Start your journey to a more grateful, fulfilling life today.`,
+  model: 'llama-3.1-8b-instant',
+};
+
 describe('ListingCopywriter', () => {
   let copywriter: ListingCopywriter;
 
   beforeEach(() => {
     copywriter = new ListingCopywriter();
+    mockChat.mockReset();
+    mockChat.mockResolvedValue(mockGroqResponse);
   });
 
   describe('run()', () => {
@@ -96,7 +107,6 @@ describe('ListingCopywriter', () => {
       const result = await copywriter.run(defaultInput);
 
       expect(result.title.length).toBeLessThanOrEqual(200);
-      // Title should start with a meaningful word (not empty)
       expect(result.title.length).toBeGreaterThan(0);
     });
 
@@ -120,7 +130,6 @@ describe('ListingCopywriter', () => {
       const result = await copywriter.run(defaultInput);
 
       expect(result.backendKeywords).toHaveLength(7);
-      // Total bytes should be within limit
       const totalBytes = result.backendKeywords.reduce(
         (sum, field) => sum + Buffer.byteLength(field, 'utf8'),
         0
@@ -144,14 +153,11 @@ describe('ListingCopywriter', () => {
     });
 
     it('calls GroqClient.chat() with structured prompt containing niche keywords', async () => {
-      const { GroqClient } = await import('../shared/llm/GroqClient');
-
       await copywriter.run(defaultInput);
 
-      const mockClient = vi.mocked(GroqClient).mock.results[0].value;
-      expect(mockClient.chat).toHaveBeenCalledTimes(1);
+      expect(mockChat).toHaveBeenCalledTimes(1);
 
-      const callArgs = (mockClient.chat as ReturnType<typeof vi.fn>).mock.calls[0];
+      const callArgs = mockChat.mock.calls[0];
       const messages = callArgs[0] as ChatMessage[];
 
       // Should have system and user messages
@@ -169,11 +175,7 @@ describe('ListingCopywriter', () => {
     });
 
     it('throws clear error when GroqClient fails', async () => {
-      const { GroqClient } = await import('../shared/llm/GroqClient');
-      const mockClient = vi.mocked(GroqClient).mock.results[0].value;
-      (mockClient.chat as ReturnType<typeof vi.fn>).mockRejectedValueOnce(
-        new Error('GROQ_API_KEY is required')
-      );
+      mockChat.mockRejectedValueOnce(new Error('API error'));
 
       await expect(copywriter.run(defaultInput)).rejects.toThrow();
     });
