@@ -13,7 +13,8 @@ import { Command } from 'commander';
 import dotenv from 'dotenv';
 import { WorkflowEngine } from '../orchestrator/WorkflowEngine.js';
 import { CheckpointManager } from '../orchestrator/CheckpointManager.js';
-import { AgentRegistry, agentRegistry } from '../agents/agent-registry.js';
+import { agentRegistry } from '../agents/agent-registry.js';
+import '../agents/register.js';
 import { logger } from '../shared/logger.js';
 
 // Load environment variables
