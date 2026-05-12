@@ -3,8 +3,8 @@
  * Handles dimension calculations for all KDP trim sizes and paper types
  */
 
-import { KdpTrimSize, PaperType } from './book-types';
-import { CoverDimensions } from './cover-types';
+import { KdpTrimSize, PaperType } from '../shared/types/book-types';
+import { CoverDimensions } from '../shared/types/cover-types';
 
 /**
  * Standard KDP trim sizes with their dimensions in inches
