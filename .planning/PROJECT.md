@@ -12,7 +12,12 @@ Tự động hóa toàn bộ pipeline KDP để một người có thể vận h
 
 ### Validated
 
-(None yet — ship to validate)
+- ✓ FND-01 — BaseAgent lifecycle hooks (init, run, cleanup) — Phase 1
+- ✓ FND-02 — GroqClient token-aware rate limiting (30 RPM / 6K TPM) — Phase 1
+- ✓ FND-03 — WorkflowEngine deterministic state machine — Phase 1
+- ✓ FND-04 — CLI scaffolding (run, pipeline, status) — Phase 1
+- ✓ FND-05 — Shared ProductContext (Blackboard pattern) — Phase 1
+- ✓ FND-06 — Logging & error handling framework — Phase 1
 
 ### Active
 
@@ -50,9 +55,13 @@ Tự động hóa toàn bộ pipeline KDP để một người có thể vận h
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Node.js + Groq AI | Chi phí thấp, inference nhanh, phù hợp automation | — Pending |
-| 8 Agent riêng biệt | Mỗi Agent focus 1 nhiệm vụ, dễ maintain & mở rộng | — Pending |
-| Low-content trước | Dễ tự động hóa, validation nhanh, không cần chất lượng văn chương cao | — Pending |
+| Node.js + Groq AI | Chi phí thấp, inference nhanh, phù hợp automation | ✓ Confirmed — Phase 1 |
+| 8 Agent riêng biệt | Mỗi Agent focus 1 nhiệm vụ, dễ maintain & mở rộng | ✓ Confirmed — Phase 1 |
+| Code-driven WorkflowEngine | Deterministic state machine, NOT LLM-driven orchestration | ✓ Implemented — Phase 1 |
+| Lazy GroqClient init | Constructor must NOT access abstract `this.config` | ✓ Fixed — Phase 1 |
+| Token bucket with header updates | Read `x-ratelimit-remaining-tokens` headers | ✓ Implemented — Phase 1 |
+| Read isolation via `snapshot()` | Deep clone for read isolation without blocking writers | ✓ Implemented — Phase 1 |
+| Mock data fallbacks | Enable testing without live API credentials | ✓ Implemented — Phase 1 |
 
 ---
-*Last updated: 2026-05-11 after project initialization*
+*Last updated: 2026-05-12 after Phase 1 (Foundation)*
