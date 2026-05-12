@@ -3,11 +3,19 @@
  * Validates KDP-compliant cover generation using Pollinations.ai + Sharp composition
  */
 
-import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { CoverDesigner, CoverDesignerConfig } from './CoverDesigner';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { CoverDesigner } from './CoverDesigner';
 import { PollinationsAIClient, ImageResult } from '../shared/llm/PollinationsAIClient';
 import { CoverInput } from '../shared/types/cover-types';
 import sharp from 'sharp';
+import fs from 'node:fs';
+import path from 'node:path';
+
+// ============================================================================
+// Constants
+// ============================================================================
+
+const TEST_OUTPUT_DIR = './output/test-covers';
 
 // ============================================================================
 // Helpers
@@ -35,18 +43,20 @@ async function createTestImageBuffer(
 
 function createMockPollinationsClient(): PollinationsAIClient {
   const client = new PollinationsAIClient({});
-  // Mock generateImage to return a small test image
+  // Mock generateImage to write and return a real test PNG
   vi.spyOn(client, 'generateImage').mockImplementation(
     async (prompt: string, options?: { width?: number; height?: number; seed?: number; model?: string }): Promise<ImageResult> => {
       const seed = options?.seed ?? Math.floor(Math.random() * 4294967295);
-      const width = options?.width ?? 1024;
-      const height = options?.height ?? 1024;
+      const width = options?.width ?? 1800;
+      const height = options?.height ?? 2700;
       const buf = await createTestImageBuffer(width, height);
-      return {
-        imagePath: '', // Will be overridden by the spy
-        seed,
-        prompt,
-      };
+      // Write to a real file so Sharp can load it
+      if (!fs.existsSync(TEST_OUTPUT_DIR)) {
+        fs.mkdirSync(TEST_OUTPUT_DIR, { recursive: true });
+      }
+      const imagePath = path.join(TEST_OUTPUT_DIR, `test_cover_${seed}.png`);
+      fs.writeFileSync(imagePath, buf);
+      return { imagePath, seed, prompt };
     }
   );
   vi.spyOn(client, 'buildCoverPrompt').mockReturnValue('Mocked book cover prompt for testing');
@@ -86,7 +96,7 @@ describe('CoverDesigner', () => {
 
   beforeEach(async () => {
     mockClient = createMockPollinationsClient();
-    designer = new CoverDesigner({ pollinationsClient: mockClient, outputDir: './output/test-covers' });
+    designer = new CoverDesigner({ pollinationsClient: mockClient, outputDir: TEST_OUTPUT_DIR });
   });
 
   afterEach(() => {
@@ -169,6 +179,19 @@ describe('CoverDesigner', () => {
     // Verify thumbnail path exists
     expect(result.thumbnailPath).toBeTruthy();
     expect(result.thumbnailPath).toContain('_thumb.png');
+  });
+
+  // ---- Test: Writes cover data to output context ----
+  it('writes cover data to context via writeToContext', async () => {
+    const result = await designer.run(validInput);
+    const context = { set: vi.fn() };
+    designer.writeToContext(result, context as any);
+    expect(context.set).toHaveBeenCalledWith('cover', expect.objectContaining({
+      imagePath: result.imagePath,
+      dimensions: result.dimensions,
+      spineWidth: result.spineWidth,
+      designStyle: result.designStyle,
+    }));
   });
 });
 
