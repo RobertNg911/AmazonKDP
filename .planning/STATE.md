@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: planning
+status: completed
 stopped_at: Completed 04-quality-reviewer-GAP-03-PLAN.md
-last_updated: "2026-05-12T23:20:30.000Z"
+last_updated: "2026-05-12T16:20:45.526Z"
 last_activity: 2026-05-12 — Phase 4 gap closures GAP-01..03 completed
 progress:
   total_phases: 8
   completed_phases: 5
   total_plans: 15
-  completed_plans: 11
+  completed_plans: 12
   percent: 73
 ---
 
@@ -55,6 +55,7 @@ Progress: [███████████████░░░░░] 11/15 p
 | Phase 03 P01 | 25min | 6 tasks | 14 files |
 | Phase 04-quality-reviewer PGAP-03 | 5 | 2 tasks | 2 files |
 | Phase 04-quality-reviewer P03 | 2min | 2 tasks | 2 files |
+| Phase 04-quality-reviewer GAP-01 | 8min | 3 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -75,6 +76,9 @@ Recent decisions affecting current work:
 - [Phase 03]: Test files in tests/manuscript-generator/ per project convention, not src/manuscript-generator/test/
 - [Phase 03]: Relative imports for vitest compatibility instead of @shared/* path aliases
 - [Phase 04-quality-reviewer]: Lowered MIN_READABILITY from 60 to 50 — short descriptive KDP titles score ~55 on Flesch-Kincaid; threshold of 50 still catches overly complex titles while passing legitimate simple KDP titles
+- [Phase 04-quality-reviewer GAP-01]: pdf-lib low-level node API for XObject image inspection — accessed via (page as any).node.Resources().get('XObject') since pdf-lib's high-level API doesn't expose image metadata
+- [Phase 04-quality-reviewer GAP-01]: Dimension-based structural hashing for uniqueness — page count + page dimensions as fingerprint; acceptable for MVP guardrail use
+- [Phase 04-quality-reviewer GAP-01]: Best-effort DPI/bleed validation pattern — wrapped in try/catch, skips on parse failure rather than crashing
 
 ### Pending Todos
 
