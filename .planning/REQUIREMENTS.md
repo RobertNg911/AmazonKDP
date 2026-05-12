@@ -24,7 +24,7 @@
 - [x] **MGN-05**: Font embedding (including non-Latin if targeting international)
 
 ### Cover Designer (Agent 3)
-- [ ] **CVR-01**: Prompt generation → Stability AI API for cover images
+- [ ] **CVR-01**: Prompt generation → Pollinations.ai for cover images
 - [ ] **CVR-02**: KDP-compliant cover dimensions (front + back + spine)
 - [ ] **CVR-03**: Thumbnail readability validation (100×150px test)
 - [ ] **CVR-04**: Spine width calculation based on page count + paper type

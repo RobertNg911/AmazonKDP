@@ -100,8 +100,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [x] 05-01: Cover Designer — Stability AI integration, KDP dimensions, thumbnail validation, spine calculation
-- [x] 05-02: Listing Copywriter — Title, bullets, backend keywords, AI disclosure, categories, cover-listing consistency
+- [ ] 05-cover-listing-01-PLAN.md — Cover Designer: Pollinations.ai, Sharp composition, thumbnail validation, spine calc (CVR-01..04)
+- [ ] 05-cover-listing-02-PLAN.md — Listing Copywriter: Groq-powered listing, keyword optimizer, AI disclosure, consistency (LST-01..05)
 
 ### Phase 6: KDP Connector + Ads Manager
 **Goal**: Publish complete books to Amazon KDP via browser automation and launch Amazon Sponsored Products campaigns
@@ -162,7 +162,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8
 | 2. Niche Hunter | 1/1 | Complete | 02-01-SUMMARY.md |
 | 3. Manuscript Generator | 0/0 | Not started | - |
 | 4. Quality Reviewer | 5/5 | Complete | 04-quality-reviewer-VERIFICATION.md |
-| 5. Cover Designer + Listing Copywriter | 2/2 | Complete | 05-cover-listing-PLAN.md |
+| 5. Cover Designer + Listing Copywriter | 0/2 | Replanning | 05-cover-listing-01-PLAN.md, 05-cover-listing-02-PLAN.md |
 | 6. KDP Connector + Ads Manager | 0/2 | Not started | - |
 | 7. Performance Analyst | 3/3 | Complete | 07-01-SUMMARY.md, 07-02-SUMMARY.md, 07-03-SUMMARY.md |
 | 8. Master Orchestrator | 1/2 | In progress | - |

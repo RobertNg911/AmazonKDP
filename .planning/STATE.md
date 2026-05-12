@@ -9,9 +9,9 @@ last_activity: 2026-05-12 — Phase 5 context gathered (cover gen, listing gen, 
 progress:
   total_phases: 8
   completed_phases: 5
-  total_plans: 15
+  total_plans: 16
   completed_plans: 13
-  percent: 87
+  percent: 81
 ---
 
 # Project State
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-05-12)
 ## Current Position
 
 Phase: 5 of 8 (Cover & Listing)
-Plan: Not started (context gathered, needs replan)
-Status: Ready to replan
-Last activity: 2026-05-12 — Phase 5 context gathered (cover gen, listing gen, consistency model)
+Plan: 0/2 (replanned — Pollinations.ai + Groq AI)
+Status: Plans ready, pending execution
+Last activity: 2026-05-12 — Plans created for Pollinations.ai + Groq-powered listing
 
-Progress: [█████████████████░░░] 87% (13/15 plans)
+Progress: [████████████████░░░░] 81% (13/16 plans) — Phase 5 replanned
 
 ## Performance Metrics
 
@@ -105,7 +105,7 @@ Resume file: .planning/phases/05-cover-listing/05-CONTEXT.md
 | 02 | Niche Hunter | 1 | Complete |
 | 03 | Manuscript Generator | 1 | Complete |
 | 04 | Quality Reviewer | 5 (1+4 gap) | Complete |
-| 05 | Cover & Listing | 2 | Complete |
+| 05 | Cover & Listing | 2 | Pending |
 | 06 | Publishing & Ads | 2 | Pending |
 | 07 | Performance Analyst | 3 | Complete |
 | 08 | Master Orchestrator | 2 | In progress |
