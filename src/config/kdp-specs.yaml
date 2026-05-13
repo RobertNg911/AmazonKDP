@@ -1,0 +1,92 @@
+# KDP Book Specifications
+
+trimSizes:
+  # Format: [width x height in inches]
+  - id: "5x8"
+    width: 5
+    height: 8
+    displayName: "5\" x 8\""
+    description: "Small portable format, popular for journals"
+
+  - id: "5.5x8.5"
+    width: 5.5
+    height: 8.5
+    displayName: "5.5\" x 8.5\""
+    description: "Trade paperback size"
+
+  - id: "6x9"
+    width: 6
+    height: 9
+    displayName: "6\" x 9\""
+    description: "Most popular KDP trim size"
+
+  - id: "7x10"
+    width: 7
+    height: 10
+    displayName: "7\" x 10\""
+    description: "Large format, good for coloring/activity books"
+
+  - id: "8.5x11"
+    width: 8.5
+    height: 11
+    displayName: "8.5\" x 11\""
+    description: "Letter size, office/supplies style"
+
+  - id: "8.5x8.5"
+    width: 8.5
+    height: 8.5
+    displayName: "8.5\" x 8.5\""
+    description: "Square format"
+
+  - id: "A5"
+    width: 5.83
+    height: 8.27
+    displayName: "A5"
+    description: "European standard, compact"
+
+# Book type specifications
+bookTypes:
+  journal:
+    minPages: 100
+    maxPages: 400
+    typicalPages: 150
+    interiorStyle: "lined, dotted, or blank"
+
+  coloring:
+    minPages: 50
+    maxPages: 200
+    typicalPages: 100
+    interiorStyle: "black and white illustrations"
+
+  activity:
+    minPages: 50
+    maxPages: 200
+    typicalPages: 100
+    interiorStyle: "puzzles, mazes, word searches"
+
+  planner:
+    minPages: 100
+    maxPages: 400
+    typicalPages: 200
+    interiorStyle: "calendar, goal tracking, notes"
+
+# Technical requirements
+printSpecs:
+  minPageCount: 24
+  maxPageCount: 828
+  bleedSize: 0.125  # inches
+  minMargin:
+    small: 0.375   # inches for smaller trims
+    large: 0.5     # inches for larger trims
+  minDPI: 300
+  recommendedDPI: 600
+  colorSpace: "CMYK"
+  fileFormat: "PDF/X-1a or PDF/X-4"
+  fontEmbedding: "required"
+
+# Publishing rules
+publishing:
+  maxBooksPerDay: 3
+  minGapBetweenUploads: 2  # hours
+  requireAIDisclosure: true
+  requirePhysicalProof: true  # for first book in each type/size combo

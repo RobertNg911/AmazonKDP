@@ -3,16 +3,33 @@
 import { writeFile, readFile, mkdir } from 'fs/promises';
 import { existsSync } from 'fs';
 import { join } from 'path';
-import type { ContextSchema } from './ProductContext.js';
 import { logger } from '../logger.js';
 
 const SESSIONS_DIR = 'sessions';
+
+export interface SessionData {
+  pipeline?: {
+    status: string;
+    currentPhase: number;
+    errors: Array<{
+      phase: number;
+      agent?: string;
+      message: string;
+      timestamp: string;
+      recoverable: boolean;
+    }>;
+    startedAt: string;
+    completedAt?: string;
+    checkpointPath: string;
+  };
+  [key: string]: unknown;
+}
 
 export class SessionStore {
   /**
    * Save context to disk as a checkpoint
    */
-  static async save(pipelineId: string, data: ContextSchema): Promise<string> {
+  static async save(pipelineId: string, data: SessionData): Promise<string> {
     const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
     const dir = join(SESSIONS_DIR, pipelineId);
     const filename = `${timestamp}.json`;
@@ -32,7 +49,7 @@ export class SessionStore {
   /**
    * Load the latest checkpoint for a pipeline
    */
-  static async load(pipelineId: string): Promise<ContextSchema | null> {
+  static async load(pipelineId: string): Promise<SessionData | null> {
     const latestPath = join(SESSIONS_DIR, pipelineId, 'latest.json');
 
     if (!existsSync(latestPath)) {
@@ -40,26 +57,34 @@ export class SessionStore {
       return null;
     }
 
-    const content = await readFile(latestPath, 'utf-8');
-    return JSON.parse(content) as ContextSchema;
+    try {
+      const content = await readFile(latestPath, 'utf-8');
+      return JSON.parse(content) as SessionData;
+    } catch {
+      return null;
+    }
   }
 
   /**
    * Load a specific checkpoint by filename
    */
-  static async loadCheckpoint(pipelineId: string, filename: string): Promise<ContextSchema | null> {
+  static async loadCheckpoint(pipelineId: string, filename: string): Promise<SessionData | null> {
     const filepath = join(SESSIONS_DIR, pipelineId, filename);
 
     if (!existsSync(filepath)) {
       return null;
     }
 
-    const content = await readFile(filepath, 'utf-8');
-    return JSON.parse(content) as ContextSchema;
+    try {
+      const content = await readFile(filepath, 'utf-8');
+      return JSON.parse(content) as SessionData;
+    } catch {
+      return null;
+    }
   }
 
   /**
-   * List all checkpoints for a pipeline
+   * List all checkpoints for a pipeline (excluding latest.json)
    */
   static list(pipelineId: string): string[] {
     const dir = join(SESSIONS_DIR, pipelineId);
@@ -68,10 +93,8 @@ export class SessionStore {
       return [];
     }
 
-    // Synchronous read for simplicity - only used for CLI status command
-    // In production, this would be async
-    const { readdirSync } = require('fs');
     try {
+      const { readdirSync } = require('fs');
       return readdirSync(dir)
         .filter((f: string) => f.endsWith('.json') && f !== 'latest.json')
         .sort()

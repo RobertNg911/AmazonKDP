@@ -236,6 +236,26 @@ export interface PhaseCallbacks {
 }
 
 // ============================================================================
+// Health Monitor Types
+// ============================================================================
+
+export interface AgentHealthMetrics {
+  successCount: number;
+  failureCount: number;
+  lastSuccess?: string;
+  lastFailure?: string;
+  avgLatencyMs: number;
+}
+
+export type AgentHealthReport = Record<AgentType, AgentHealthMetrics>;
+
+// ============================================================================
+// Queue Map Types
+// ============================================================================
+
+export type AgentQueueMap = Record<AgentType, unknown>;
+
+// ============================================================================
 // Type Exports
 // ============================================================================
 

@@ -1,0 +1,65 @@
+# Agent configurations
+
+agents:
+  niche-hunter:
+    name: Niche Hunter
+    description: Researches and validates profitable KDP niches with BSR analysis
+    model: llama-3.3-70b-versatile
+    temperature: 0.7
+    maxTokens: 4096
+    inputKeys: []
+    outputKeys: [niche]
+
+  manuscript-generator:
+    name: Manuscript Generator
+    description: Generates KDP-compliant book interior PDFs
+    model: llama-3.1-8b-instant
+    temperature: 0.6
+    maxTokens: 8192
+    inputKeys: [niche]
+    outputKeys: [manuscript]
+
+  cover-designer:
+    name: Cover Designer
+    description: Creates KDP-compliant book covers with AI image generation
+    model: llama-3.1-8b-instant
+    temperature: 0.7
+    maxTokens: 2048
+    inputKeys: [niche]
+    outputKeys: [cover]
+
+  listing-copywriter:
+    name: Listing Copywriter
+    description: Writes SEO-optimized Amazon listings
+    model: llama-3.1-8b-instant
+    temperature: 0.6
+    maxTokens: 4096
+    inputKeys: [niche]
+    outputKeys: [listing]
+
+  quality-reviewer:
+    name: Quality Reviewer
+    description: Validates all book assets with GO/NO-GO decisions
+    model: llama-3.3-70b-versatile
+    temperature: 0.3
+    maxTokens: 4096
+    inputKeys: [manuscript, cover, listing]
+    outputKeys: [qualityReview]
+
+  ads-manager:
+    name: Ads Manager
+    description: Creates and manages Amazon Sponsored Products campaigns
+    model: llama-3.3-70b-versatile
+    temperature: 0.5
+    maxTokens: 4096
+    inputKeys: [listing]
+    outputKeys: [adsCampaign]
+
+  performance-analyst:
+    name: Performance Analyst
+    description: Analyzes sales data and generates optimization plans
+    model: llama-3.3-70b-versatile
+    temperature: 0.4
+    maxTokens: 4096
+    inputKeys: []
+    outputKeys: [performanceReport]

@@ -1,15 +1,18 @@
 // ProductContext - Shared blackboard for agent communication
 
-import type { ContextSchema, NicheData, ManuscriptData, CoverData, ListingData, QualityReviewData, AdsCampaignData } from '../types/book-types.js';
-import type { PipelineMetadata, PipelineStatus, PipelineError } from '../types/agent-types.js';
+import type { 
+  ContextSchema, 
+  NicheData, 
+  ManuscriptData, 
+  CoverData, 
+  ListingData, 
+  QualityReviewData, 
+  AdsCampaignData,
+  PipelineStatus,
+  PipelineError
+} from '../types/book-types.js';
 import { SessionStore } from './SessionStore.js';
 import { logger } from '../logger.js';
-
-export interface CheckpointInfo {
-  path: string;
-  timestamp: string;
-  phase: number;
-}
 
 export class ProductContext {
   private data: ContextSchema;
@@ -36,13 +39,9 @@ export class ProductContext {
 
   // Generic get/set operations
   get<T>(key: string): T | undefined {
-    // Read isolation: return a snapshot of the data at read time
     const snapshot = this.data as Record<string, unknown>;
     const value = snapshot[key];
-
-    // Track read for consistency checking
     this.readVersion++;
-
     return value as T | undefined;
   }
 
@@ -113,8 +112,12 @@ export class ProductContext {
   }
 
   // Pipeline state accessors
-  getPipeline(): PipelineMetadata {
+  getPipeline(): ContextSchema['pipeline'] {
     return this.data.pipeline;
+  }
+
+  getCurrentPhase(): number {
+    return this.data.pipeline.currentPhase;
   }
 
   setPipelineStatus(status: PipelineStatus): void {
@@ -145,7 +148,8 @@ export class ProductContext {
   async restore(): Promise<boolean> {
     const restored = await SessionStore.load(this.pipelineId);
     if (restored) {
-      this.data = restored;
+      // Type-safe restoration
+      this.data = restored as ContextSchema;
       this.writeVersion++;
       logger.info({ pipelineId: this.pipelineId }, 'Context restored from checkpoint');
       return true;
